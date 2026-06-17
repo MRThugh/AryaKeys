@@ -1,4 +1,4 @@
-# ⌨️ AryaKeys
+# ⌨️ AryaKeys (v2.0)
 
 <div align="center">
 
@@ -6,9 +6,8 @@
 ![CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-1f6feb?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.0-red?style=for-the-badge)
 ![Open Source](https://img.shields.io/badge/Open%20Source-Yes-brightgreen?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Active-ff69b4?style=for-the-badge)
-![Contributions](https://img.shields.io/badge/Contributions-Welcome-orange?style=for-the-badge)
 
 A clean, modern, and smooth typing test application inspired by MonkeyType — built with Python and CustomTkinter.
 
@@ -18,29 +17,27 @@ A clean, modern, and smooth typing test application inspired by MonkeyType — b
 
 ## 🚀 About The Project
 
-**AryaKeys** is a fast, minimal, and beautifully designed desktop typing test app that tracks your typing performance in real time.
+**AryaKeys v2** is a fast, minimal, and beautifully designed desktop typing test app that tracks your typing performance in real-time. 
 
-It features accurate WPM calculation, keystroke tracking, error detection, animated caret rendering, and automatic history saving — all wrapped inside a polished dark UI.
+This major update introduces professional-grade typing test features including a custom, zero-dependency WPM trend graph, a dynamic pause system based on window focus, and an distraction-free focus mode that hides UI selectors during the test.
 
 Built with clean architecture and performance optimizations in mind.
 
 ---
 
-## ✨ Features
+## ✨ Features (What's New in v2.0)
 
-- ⚡ Real-time WPM calculation
-- 🎯 Accurate keystroke & error tracking
-- 📊 Accuracy percentage tracking
-- ⏱ Time-based tests (15 / 30 / 60 seconds)
-- 📝 Word-based tests (10 / 25 / 50 words)
-- 📈 WPM history recording
-- 💾 Automatic local JSON result saving
-- 🖥 Smooth dark-themed UI
-- 🎨 Per-character highlighting (correct / incorrect / untyped)
-- ✨ Blinking animated caret
-- 🔁 Instant restart with `Tab` or `Ctrl + R`
-- 🛡 Corruption-safe history file handling
-- 🧠 Optimized rendering logic for performance
+- 📈 **Custom Canvas WPM Chart**: A lightweight, native Tkinter-based line chart that dynamically plots your typing consistency at the end of every test. Features auto-scaling axis ranges to keep visualizations clean.
+- ⏸ **Smart Focus & Pause System**: Automatically pauses the timer, halts caret blinking, and displays a "Pause" screen if you click away or change windows during a test. Focus is restored instantly upon clicking the screen.
+- 👁 **Distraction-Free Mode**: Configuration selectors and sub-elements automatically disappear once you begin typing, leaving a pristine, high-focus interface.
+- ⚡ **Real-time WPM & Accuracy Metrics**: Improved WPM calculation that ignores sudden initial spikes for precise real-time performance evaluation.
+- 🎯 **Accurate Keystroke & Error Tracking**: Tracks total keystrokes, correct characters, and exact errors.
+- ⏱ **Time-based Tests**: Configurable thresholds (15 / 30 / 60 seconds).
+- 📝 **Word-based Tests**: Configurable thresholds (10 / 25 / 50 words) with robust completion checks that handle Backspace recovery seamlessly.
+- 💾 **Automatic local JSON history saving**: Trims entries automatically to 500 records and features robust recovery in case of file corruption.
+- 🎨 **Per-character highlighting**: Distinct colors for correct, incorrect, and untyped text characters.
+- ✨ **Layer-Raised Blinking Caret**: Caret priority is raised over character color styles and stays beautifully locked onto the last character upon reaching the end of the text.
+- 🔁 **Instant Restart**: Fast restart utilizing `<Tab>` (at any time, without losing widget focus) or `<Ctrl + R>`.
 
 ---
 
@@ -48,13 +45,11 @@ Built with clean architecture and performance optimizations in mind.
 
 The project follows a modular structure:
 
-- **TextProvider** → Supplies words and quotes  
-- **TypingEngine** → Manages typed input and character states  
-- **StatsTracker** → Calculates WPM, accuracy, errors, and timing  
-- **HistoryManager** → Safely saves and loads JSON history  
-- **AryaKeysApp (GUI)** → Handles rendering and user interaction  
-
-Clean separation of concerns makes the project easy to maintain and extend.
+- **TextProvider** → Supplies lowercase word arrays and common quote lists.
+- **TypingEngine** → Processes key triggers, cursor coordinates, and character state checks.
+- **StatsTracker** → Tracks metrics, records chronological WPM points, and calculates pauses/active durations.
+- **HistoryManager** → Safely persists and loads JSON log history while preventing file corruptions.
+- **AryaKeysApp (GUI)** → Coordinates rendering, custom canvas line-graphs, animations, and focus layouts.
 
 ---
 
@@ -102,24 +97,29 @@ Accuracy = \frac{\text{Correct Characters}}{\text{Total Typed Characters}} \time
 ```
 AryaKeys/
 │
-├── main.py
-├── aryakeys_history.json   # Auto-created
-└── README.md
+├── main.py                 # Main Application containing UI & State
+├── aryakeys_history.json   # Auto-created (JSON results storage)
+└── README.md               # Documentation
 ```
 
 ---
 
-## 📝 Example Saved Result
+## 📝 Example Saved Result (v2.0)
 
 ```json
 {
-  "timestamp": "2026-05-05T14:32:10",
-  "wpm": 72,
-  "accuracy": 95,
-  "errors": 6,
-  "keystrokes": 320,
-  "mode": "time 30",
-  "wpm_history": [[1.0, 48], [2.0, 52], [3.0, 60]]
+    "timestamp": "2026-06-17T15:32:10.123456",
+    "wpm": 78,
+    "accuracy": 97,
+    "errors": 4,
+    "keystrokes": 315,
+    "mode": "time 30",
+    "wpm_history": [
+        [1.02, 60],
+        [2.04, 68],
+        [3.06, 75],
+        [4.08, 78]
+    ]
 }
 ```
 
@@ -161,3 +161,4 @@ GitHub: https://github.com/MRThugh
 ⭐ If you like this project, consider giving it a star!
 
 </div>
+```
